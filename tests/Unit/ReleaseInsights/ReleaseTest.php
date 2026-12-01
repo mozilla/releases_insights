@@ -128,6 +128,14 @@ test('Release->getSchedule()', function () {
     expect(new Release('161.0')->getSchedule()['dot_release_1'])->toBe("2026-12-02 14:00:00+00:00");
     expect(new Release('163.0')->getSchedule()['qa_feature_done'])->toBe("2026-11-25 21:00:00+00:00");
 
+    // 163's stretched year-end Beta has 9 betas: b8 on Monday Jan 4 (ESR go to
+    // build) and b9 on Wednesday Jan 6 as the last beta, before the Jan 7 RC.
+    $sched = new Release('163.0')->getSchedule();
+    expect($sched['beta_8'])->toBe("2027-01-04 13:00:00+00:00");
+    expect($sched['beta_9'])->toBe("2027-01-06 13:00:00+00:00");
+    expect($sched)->not->toHaveKey('beta_10');
+    expect($sched['beta_9'])->toBeLessThan($sched['rc_gtb']);
+
     // 164 chains off 163's early Dec 3 year-end merge -> long (~5-week) Nightly over
     // the holidays, then a normal 2-week Beta to the Jan 26 release.
     $sched = new Release('164.0')->getSchedule();

@@ -305,7 +305,8 @@ class Release
                 'beta_7'               => '2026-12-21 13:00:00+00:00', // Beta W3 Monday, last 2026 beta
                 // Holiday shutdown: no beta between Dec 22 and Jan 3.
                 'sec_uplifts_deadline' => '2026-12-31 00:00:00+00:00', // Beta W4 Thursday, security uplift deadline
-                'beta_8'               => '2027-01-04 13:00:00+00:00', // Beta W5 Monday, last beta before RC, ESR go to build
+                'beta_8'               => '2027-01-04 13:00:00+00:00', // Beta W5 Monday, ESR go to build
+                'beta_9'               => '2027-01-06 13:00:00+00:00', // Beta W5 Wednesday, last beta before RC
                 // relnotes_deadline and rc_gtb keep the standard release-anchored Thursday (2027-01-07).
             ]);
         }
