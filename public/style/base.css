@@ -30,7 +30,7 @@ html {
 }
 
 body {
-    font-family: "Inter", sans-serif;
+    font-family: inherit; /* use the font set on :root, Bootstrap would otherwise override it */
     background-color: var(--purple);
     color: var(--font-default-color);
 }
