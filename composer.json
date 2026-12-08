@@ -97,7 +97,7 @@
             "cp -r vendor/twbs/bootstrap/dist public/assets/bootstrap",
             "cp vendor/benhall14/php-calendar/html/css/calendar.css public/style/",
             "mkdir -p public/assets/chartjs",
-            "cp vendor/nnnick/chartjs/dist/chart.umd.min.js public/assets/chartjs/",
+            "cp vendor/nnnick/chartjs/dist/chart.umd.min.js vendor/nnnick/chartjs/dist/chart.umd.min.js.map public/assets/chartjs/",
             "echo ${SOURCE_VERSION:-$(git rev-parse HEAD)} > public/deployed-version.txt"
         ]
     },
