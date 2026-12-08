@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Tracy\Debugger;
 
 // This is our production CSP
-$csp_headers = "Content-Security-Policy: default-src https:; object-src 'none'; base-uri 'self'; script-src 'self' 'nonce-" . NONCE ."'; style-src 'self' 'nonce-" . NONCE . "'; style-src-attr 'unsafe-inline'; frame-ancestors 'none'";
+$csp_headers = "Content-Security-Policy: default-src https:; object-src 'none'; base-uri 'self'; script-src 'self' 'nonce-" . NONCE ."'; style-src 'self' 'nonce-" . NONCE . "'; frame-ancestors 'none'";
 
 // The Tracy error page is blocked by our production CSP rules. LOCALHOST relies on
 // the Host header which clients control, so we also check that we run on PHP's
