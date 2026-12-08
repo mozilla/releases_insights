@@ -11,7 +11,8 @@ include dirname(__DIR__, 2) . '/app/classes/ReleaseInsights/Request.php';
 // Apache configurations in sync. Sent first so that early redirects and 404s get them.
 // Static files served directly by the web server don't get them, which is fine.
 // The CSP needs a nonce and is sent in init.php.
-header('Strict-Transport-Security: max-age=31536000; includeSubDomains; preload');
+// HSTS is not sent here: the production load balancer already sends one, and a
+// second header makes the value unparseable (MDN Observatory, hstspreload.org).
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: no-referrer');
